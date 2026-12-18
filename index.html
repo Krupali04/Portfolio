@@ -293,7 +293,7 @@ svg.ico{width:1.05em;height:1.05em;flex:none;vertical-align:-.15em}
   .about-grid .sec-head{grid-column:1/-1}
   .about-title{grid-column:1/10}
   .about-story{grid-column:1/8}
-  .about-side{grid-column:8/13;grid-row:3/span 2}
+  .about-side{grid-column:8/13;grid-row:3}
 }
 .about-title{font-size:var(--t-3xl);max-width:15ch;letter-spacing:-.03em;word-spacing:.04em}
 .about-title em{font-weight:350;color:var(--cobalt);font-variation-settings:"SOFT" 100,"WONK" 1}
@@ -309,30 +309,25 @@ svg.ico{width:1.05em;height:1.05em;flex:none;vertical-align:-.15em}
 .about-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
 .about-meta span{font-size:var(--t-xs);padding:.35rem .8rem;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--rule)}
 
-/* deck of field notes */
-.deck-wrap{position:relative}
-.deck{position:relative;height:11rem;margin:1rem 0 1.4rem}
-.note-card{position:absolute;inset:0;border-radius:6px;padding:1.6rem 1.6rem 1.4rem;display:flex;flex-direction:column;justify-content:space-between;
-  background:var(--nb,#FFF8E8);box-shadow:0 1px 0 rgba(0,0,0,.04),0 20px 40px -24px rgba(var(--shadow),.5);
-  transition:transform .7s var(--ease),opacity .5s ease;border:1px solid rgba(18,26,61,.08)}
-.note-card::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;translate:-50% 0;rotate:-3deg;
-  background:rgba(207,198,245,.7);border:1px solid rgba(255,255,255,.6)}
-.note-card q{font-family:var(--f-hand);font-size:clamp(1.5rem,2.4vw,1.8rem);line-height:1.12;quotes:none;color:var(--ink)}
-.note-card small{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-.note-card[data-pos="0"]{transform:rotate(-2deg);z-index:5}
-.note-card[data-pos="1"]{transform:rotate(3.5deg) translate(10px,8px);z-index:4}
-.note-card[data-pos="2"]{transform:rotate(-5deg) translate(-12px,14px);z-index:3}
-.note-card[data-pos="3"]{transform:rotate(6deg) translate(14px,18px);z-index:2;opacity:.7}
-.note-card[data-pos="4"],.note-card[data-pos="5"],.note-card[data-pos="6"]{transform:rotate(0) translate(0,22px);z-index:1;opacity:0}
-.note-card.leaving{transform:translate(120%,-30px) rotate(18deg)!important;opacity:0;z-index:6}
-.deck-ctl{display:flex;align-items:center;gap:1rem}
-.deck-ctl .count{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+/* right-now panel */
+.now-card{align-self:start;background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:1.4rem 1.5rem 1.5rem;
+  box-shadow:0 30px 60px -40px rgba(var(--shadow),.45);backdrop-filter:blur(10px)}
+.now-head{display:flex;align-items:center;gap:.55rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.now-head .live{width:7px;height:7px;border-radius:50%;background:#20B26B;box-shadow:0 0 0 4px rgba(32,178,107,.18)}
+.now-card dl{margin:0}
+.now-card dl>div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--rule);font-size:var(--t-s)}
+.now-card dt{color:var(--muted)}
+.now-card dd{margin:0;font-weight:500}
+.link-btn{display:inline;background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--sc,var(--cobalt));
+  text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:pointer}
+.link-btn:hover{color:var(--coral)}
+.now-cta{margin-top:1.2rem;padding:.75rem 1.2rem}
 
 /* =====================================================================
    3 · TOOLKIT — constellation (navy band)
    ===================================================================== */
 .toolkit{position:relative;color:#EEF0FF;background:var(--navy);border-radius:clamp(1.8rem,4vw,3.5rem) clamp(1.8rem,4vw,3.5rem) 0 0;
-  padding:var(--sec-pad) 0 calc(var(--sec-pad) + 3rem);overflow:hidden;isolation:isolate}
+  padding:clamp(3rem,7vh,4.5rem) 0 calc(clamp(3rem,7vh,4.5rem) + 3rem);overflow:hidden;isolation:isolate}
 .toolkit::before{content:"";position:absolute;inset:0;z-index:-1;
   background:
     radial-gradient(50vw 40vw at 10% 0%, rgba(124,140,248,.35), transparent 60%),
@@ -348,10 +343,33 @@ svg.ico{width:1.05em;height:1.05em;flex:none;vertical-align:-.15em}
 @media(prefers-reduced-motion:no-preference){.stars{animation:twinkle 6s ease-in-out infinite alternate}@keyframes twinkle{to{opacity:.25}}}
 .toolkit .sec-sub{color:rgba(238,240,255,.7)}
 .toolkit .sec-title em{color:var(--peach)}
-.tk-split{display:grid;gap:1.25rem;margin-top:1.25rem;align-items:stretch}
-@media(min-width:66rem){.tk-split{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.tk-split{display:grid;gap:1.25rem;margin-top:1.6rem;align-items:stretch}
+@media(min-width:66rem){.tk-split{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
 .tk-split>.stage{display:flex;flex-direction:column;justify-content:center}
-.tk-side .tk-list{flex:1}
+.tk-head{display:grid;gap:1rem 3rem;align-items:end}
+@media(min-width:62rem){.tk-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tk-head .sec-title{margin:0}
+.tk-intro{margin:0;color:rgba(238,240,255,.78);font-size:clamp(.98rem,1.2vw,1.06rem);line-height:1.6;max-width:46ch}
+.tk-intro b{color:var(--peach);font-weight:600}
+.tk-key{border-radius:var(--radius);padding:1.1rem 1.2rem;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1)}
+.tk-key h3{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:rgba(238,240,255,.55);margin:0 0 .6rem}
+.tk-key h3:not(:first-child){margin-top:1rem}
+.tk-key ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.tk-key li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);align-items:center;gap:.6rem;font-size:.84rem;color:rgba(238,240,255,.78);line-height:1.35}
+.tk-key li b{color:#fff;font-weight:600}
+.tk-key .k{display:flex;align-items:center;justify-content:center}
+.tk-key i{display:inline-block;border-radius:50%}
+.tk-key i.star{width:.7rem;height:.7rem;background:#fff;box-shadow:0 0 8px #fff}
+.tk-key i.sz{background:rgba(238,240,255,.75)}
+.tk-key i.s1{width:.36rem;height:.36rem}.tk-key i.s2{width:.55rem;height:.55rem;margin-left:.12rem}.tk-key i.s3{width:.8rem;height:.8rem;margin-left:.12rem}
+.tk-key .ln{width:1.5rem;height:0;border-top:1.5px solid rgba(238,240,255,.65)}
+.tk-key .ln.dash{border-top:1.5px dashed #FFC09C}
+.tk-key .stages i{width:.7rem;height:.7rem;box-shadow:0 0 10px currentColor}
+.tk-key .stages em{font-style:normal;font-family:var(--f-mono);font-size:.7rem;color:rgba(238,240,255,.45);margin-left:.3rem}
+.tk-side .focus-card{margin-top:0;flex:1;text-align:left;align-items:flex-start;justify-content:flex-start;min-height:0}
+.tk-side .focus-card .used{justify-content:flex-start}
+.dot-c:focus{outline:none}
+.dot-c:focus-visible{stroke:#fff;stroke-width:3}
 .tk-split>*{min-width:0}
 .stage{position:relative;border-radius:var(--radius);background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);
   padding:clamp(.7rem,2vw,1.4rem)}
@@ -377,7 +395,7 @@ svg.ico{width:1.05em;height:1.05em;flex:none;vertical-align:-.15em}
 .const-lbl.show{opacity:.9}
 .tool-lbls{opacity:0;transition:opacity .5s ease;pointer-events:none}
 .tool-lbls.show{opacity:1}
-.tool-lbl{font-family:var(--f-body);font-size:11.5px;font-weight:600;fill:#EEF0FF;paint-order:stroke;stroke:#121A3D;stroke-width:4px;stroke-linejoin:round;transition:opacity .25s}
+.tool-lbl{font-family:var(--f-body);font-size:13px;font-weight:600;fill:#EEF0FF;paint-order:stroke;stroke:#121A3D;stroke-width:4px;stroke-linejoin:round;transition:opacity .25s}
 .tool-lbl.dim{opacity:.15}
 .tk-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin-top:.6rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.1);font-size:.74rem;color:rgba(238,240,255,.7)}
 .tk-legend span{display:inline-flex;align-items:center;gap:.4rem}
@@ -386,14 +404,14 @@ svg.ico{width:1.05em;height:1.05em;flex:none;vertical-align:-.15em}
 .tk-legend i.s1{width:.38rem;height:.38rem}.tk-legend i.s2{width:.55rem;height:.55rem;margin-left:-.2rem}.tk-legend i.s3{width:.78rem;height:.78rem;margin-left:-.2rem}
 .tk-legend .ln{width:1.2rem;height:0;border-top:1.5px solid rgba(238,240,255,.6)}
 .tk-legend .ln.dash{border-top:1.5px dashed #FFC09C}
-.forms{display:flex;gap:.45rem;flex-wrap:wrap;margin:1.1rem 0 0;align-items:center}
-.form-btn{font-size:.76rem;font-weight:600;padding:.42rem .85rem;border-radius:999px;background:rgba(255,255,255,.06);
+.forms{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 0;align-items:center}
+.form-btn{font-size:.72rem;font-weight:600;padding:.36rem .72rem;border-radius:999px;background:rgba(255,255,255,.06);
   border:1px solid rgba(255,255,255,.18);color:#EEF0FF;transition:all .25s var(--ease)}
 .form-btn:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
 .form-btn[aria-pressed="true"]{background:var(--peach);border-color:var(--peach);color:var(--navy)}
-.readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem 1rem;align-items:baseline;margin:1.05rem 0 0;min-height:4.6rem;align-content:start}
-.readout .rn{font-family:var(--f-display);font-size:1.35rem;font-weight:600;white-space:nowrap;color:var(--peach)}
-.readout .rd{color:rgba(238,240,255,.72);font-size:var(--t-s)}
+.readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem 1rem;align-items:baseline;margin:.8rem 0 0;min-height:3rem;align-content:start}
+.readout .rn{font-family:var(--f-display);font-size:1.1rem;font-weight:600;white-space:nowrap;color:var(--peach)}
+.readout .rd{color:rgba(238,240,255,.68);font-size:.84rem}
 @media(max-width:40rem){.readout{grid-template-columns:minmax(0,1fr);min-height:6.4rem}}
 .tk-side{display:flex;flex-direction:column;gap:1rem}
 .focus-card{margin-top:2.2rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -648,6 +666,55 @@ kbd{font-family:var(--f-mono);font-size:.74rem;padding:.15rem .45rem;border-radi
 .toast.on{opacity:1;transform:none}
 .toast i{width:.55rem;height:.55rem;border-radius:50%;background:var(--peach);flex:none}
 canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150}
+
+/* ===== toolkit v3: one full screen, the sky is the hero ===== */
+.toolkit{min-height:calc(100svh + 3rem);padding:6rem 0 4.6rem;display:flex;flex-direction:column;scroll-margin-top:0}
+.toolkit>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
+.work{margin-top:-3rem}
+.tk-head-r{display:flex;flex-direction:column;gap:.8rem}
+.tk-intro{max-width:40ch}
+.tk-legend2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.tk-legend2 li{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;padding:.35rem .85rem;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(238,240,255,.88)}
+.tk-legend2 i{display:inline-block;border-radius:50%;background:rgba(238,240,255,.85)}
+.tk-legend2 i.star{width:.55rem;height:.55rem;background:#fff;box-shadow:0 0 8px #fff}
+.tk-legend2 .szs{display:inline-flex;align-items:center;gap:2px}
+.tk-legend2 .s1{width:.3rem;height:.3rem}.tk-legend2 .s2{width:.45rem;height:.45rem}.tk-legend2 .s3{width:.65rem;height:.65rem}
+.tk-legend2 .ln{display:inline-block;width:1.3rem;border-top:1.5px dashed #FFC09C}
+.tk-sky{position:relative;flex:1;min-height:340px;margin-top:1rem}
+.tk-sky #stage{position:absolute;inset:0}
+.tk-sky svg{display:block;width:100%;height:100%;overflow:visible}
+.tk-float{position:absolute;top:0;left:0;width:18rem;z-index:4;opacity:0;pointer-events:none;transform:translateY(6px);
+  transition:opacity .2s ease,transform .25s var(--ease);margin:0;min-height:0;text-align:left;align-items:flex-start;
+  justify-content:flex-start;padding:.9rem 1.05rem;background:linear-gradient(140deg,rgba(124,140,248,.22),rgba(255,111,89,.12)),#18204A;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.tk-float h3{font-size:1.25rem;margin:.25rem 0 .2rem}
+.tk-float p{font-size:.84rem;margin:0 0 .55rem}
+.tk-float p:last-child{margin:0}
+.tk-float .used{justify-content:flex-start;gap:.3rem}
+.tk-float .used button{font-size:.68rem;padding:.22rem .55rem}
+.tk-float.on{opacity:1;pointer-events:auto;transform:none}
+.tk-float .pin-hint{display:block;margin-top:.55rem;font-size:.7rem;color:rgba(238,240,255,.5)}
+.tk-legend2 li.hint{background:rgba(255,192,156,.14);border-color:rgba(255,192,156,.4);color:var(--peach)}
+.tk-foot{display:flex;align-items:center;justify-content:center;gap:.9rem;flex-wrap:wrap;margin-top:.9rem}
+.tk-foot .mono{color:rgba(238,240,255,.5);font-size:.66rem}
+.tk-foot .forms{margin:0;justify-content:center}
+.const-lbl{font-size:12.5px;letter-spacing:2.6px}
+.const-lbl.neb.show{opacity:1}
+.const-lbl tspan{opacity:.55}
+@media(prefers-reduced-motion:no-preference){
+  .dot-g{transform-box:fill-box;transform-origin:center;animation:twinkle-star 3.6s ease-in-out infinite}
+  @keyframes twinkle-star{50%{transform:scale(1.4)}}
+}
+@media(max-width:52rem){
+  .toolkit{min-height:0}
+  .tk-sky{flex:none;min-height:0}
+  .tk-sky #stage{position:relative;inset:auto;aspect-ratio:900/490}
+}
+.dot-c{stroke:rgba(255,255,255,.75);stroke-width:1.4}
+.dot-c.hot{stroke:#fff;stroke-width:3}
+.tk-legend2 li{font-size:.74rem;padding:.3rem .72rem}
+@media(min-width:62rem){.tk-head{grid-template-columns:auto minmax(0,1fr)}.tk-intro{max-width:none;white-space:nowrap}.tk-legend2{flex-wrap:nowrap}.tk-legend2 li{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -686,7 +753,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
   <header class="hero" id="top">
     <div class="hero-meta">
       <span><i class="live" aria-hidden="true"></i>Data &amp; Visualization Portfolio</span>
-      <span>Pipelines → Pictures</span>
+      <span>Pipelines → Dashboards</span>
       <span>Boston, MA · <time id="clock">--:--</time></span>
     </div>
 
@@ -737,19 +804,22 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
       <h2 class="about-title rv" id="about-title">A chart is only as good as <em>the data <span class="underline">behind it.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 4, 140 4, 297 12"/></svg></span></em></h2>
 
       <div class="about-story rv" style="--d:.1s">
-        <!-- EDIT: your paragraph. Keep it about you, not about projects. -->
-        <p class="dropcap">I’m passionate about data and the moment when a pile of numbers starts to make sense. I’ve been working with data and visualization since undergrad, and I’ve always enjoyed figuring out what the data is really saying.</p>
-        <p>Most of my work happens before the chart: building pipelines, cleaning and connecting data, and making sure the numbers actually mean what we think they mean. I enjoy that part just as much as the final visualization, because a chart is only as good as the data behind it. I like turning messy data into something clear, useful, and easy for others to understand.</p>
-        <div class="about-meta"><span>Boston, MA</span><span>Data engineering</span><span>Analytics</span><span>Visualization &amp; GIS</span></div>
+        <!-- EDIT: your story. -->
+        <p class="dropcap">Hi, I’m Krupali, a data person in Boston with an MSIS from Northeastern University. I’ve been working with data and visualization since undergrad, and I still love the moment when a pile of numbers starts to make sense.</p>
+        <p>Most of my work happens before the chart: building pipelines, cleaning and connecting data, and making sure the numbers actually mean what we think they mean. At Dyrt Labs, that meant turning messy waste reports from across California into one dataset you could compare, cutting data prep from six hours to twenty minutes.</p>
+        <p>Lately I’ve turned the same habits on my own city and state: six years of Massachusetts library reports, rebuilt in BigQuery and dbt, and a GIS Day StoryMap about what Boston’s restaurant geography reveals beyond the reviews. Whatever the data, the goal stays the same: make it clear, useful, and easy for others to understand.</p>
       </div>
 
-      <aside class="about-side rv" style="--d:.2s" aria-label="Field notes">
-        <p class="hand" style="color:var(--muted);margin:0">field notes, in no particular order —</p>
-        <div class="deck" id="deck" aria-live="polite"></div>
-        <div class="deck-ctl">
-          <button class="sticker" type="button" id="deck-next" style="--sk:#FFD84D;--rot:-2deg">Next note <span id="deck-ico"></span></button>
-          <span class="count" id="deck-count"></span>
-        </div>
+      <aside class="about-side now-card rv" style="--d:.2s" aria-labelledby="now-title">
+        <div class="now-head"><i class="live" aria-hidden="true"></i><span id="now-title">Right now</span></div>
+        <dl>
+          <div><dt>Education</dt><dd>MSIS, Northeastern University</dd></div>
+          <div><dt>Latest work</dt><dd><button type="button" class="link-btn" data-open="storymap">Beyond the Reviews</button>, a GIS Day StoryMap</dd></div>
+          <div><dt>Recently built</dt><dd><button type="button" class="link-btn" data-open="library">Mass Library Data Portal</button></dd></div>
+          <div><dt>Focus</dt><dd>Data engineering, analytics &amp; visualization · <a class="link-btn" href="#toolkit">see all my tools</a></dd></div>
+          <div><dt>Based in</dt><dd>Boston, MA</dd></div>
+        </dl>
+        <a class="btn btn-primary now-cta" href="#contact" data-magnetic>Say hello <span class="now-ico"></span></a>
       </aside>
     </div>
 
@@ -759,20 +829,29 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
   <section class="toolkit" id="toolkit" aria-labelledby="toolkit-title">
     <div class="stars" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="sec-head rv"><span class="sec-num">02</span><span class="sec-tag">Toolkit</span></div>
-      <h2 class="sec-title rv" id="toolkit-title">A constellation of <em id="tool-count">tools</em></h2>
-      <p class="sec-sub rv">Each star is one tool, grouped into the four stages of my work. The bigger the star, the more projects I’ve used it on. The main ones are named; hover or tap any star to see what it is and where I used it.</p>
-      <div class="focus-card rv" id="focus-card" aria-live="polite"></div>
-      <div class="tk-split">
-        <div class="stage rv" id="stage-wrap">
-          <div id="stage"></div>
-          <div class="tk-tip" id="tk-tip" aria-hidden="true"></div>
-          <div class="forms" id="forms" role="group" aria-label="Chart view"></div>
-          <div class="readout" id="readout" aria-live="polite"></div>
+      <div class="tk-head">
+        <div>
+          <div class="sec-head rv"><span class="sec-num">02</span><span class="sec-tag">Toolkit</span></div>
+          <h2 class="sec-title rv" id="toolkit-title">My toolkit, <em>as a night sky</em></h2>
         </div>
-        <aside class="tk-side rv" style="--d:.1s">
-          <div class="tk-list" id="tool-list"></div>
-        </aside>
+        <div class="tk-head-r rv">
+          <p class="tk-intro"><b>Tools</b> I’ve worked with, grouped by the stage of work they power.</p>
+          <ul class="tk-legend2" aria-label="How to read the chart">
+            <li><i class="star"></i>1 star = 1 tool</li>
+            <li><span class="szs"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span>bigger = used more</li>
+            <li><b class="ln"></b>used together</li>
+            <li class="hint">✦ hover a star</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tk-sky rv" id="stage-wrap">
+        <div id="stage"></div>
+        <div class="tk-tip" id="tk-tip" aria-hidden="true"></div>
+        <div class="focus-card tk-float" id="focus-card" aria-live="polite"></div>
+      </div>
+      <div class="tk-foot rv">
+        <span class="mono">Rearrange as</span>
+        <div class="forms" id="forms" role="group" aria-label="Rearrange the stars as"></div>
       </div>
     </div>
   </section>
@@ -925,6 +1004,101 @@ var PHASES = [
 
 var PROJECTS = [
   {
+    id:'storymap', title:'Beyond the Reviews',
+    sub:'What Boston’s restaurant geography reveals: a GIS Day StoryMap',
+    client:'GIS DAY · ARCGIS STORYMAP', fave:true,
+    color:'#E0661B', glyph:'constellation', big:true, badge:'StoryMap',
+    tool:'ArcGIS', chart:'Map', defect:'Reviews can’t see geography',
+    kicker:'BOSTON · GIS DAY STORYMAP',
+    question:'What can restaurant geography tell us that reviews can’t?',
+    stack:['ArcGIS Online','Python','dbt','Gemini','Supabase','GitHub Actions','ETL / ELT','Data storytelling'],
+    highlights:[
+      { v:'529', k:'deals mapped from 159 restaurants' },
+      { v:'4',   k:'chain “constellations” near the T' },
+      { v:'0',   k:'ArcGIS credits used: the maths ran in Python' }
+    ],
+    pipeline:[
+      { stage:'SOURCE', label:'Boston licences + OpenStreetMap' },
+      { stage:'ENRICH', label:'Python' },
+      { stage:'DEALS',  label:'Gemini + dbt, daily' },
+      { stage:'MAP',    label:'ArcGIS Online' },
+      { stage:'STORY',  label:'StoryMaps' }
+    ],
+    acts:[
+      { head:'What arrived', body:'Boston’s restaurant licence data, with <strong>no cuisine, chain or competition info</strong>.' },
+      { head:'What I did', body:'Added cuisine, T-station distance and nearby competition in Python, plus a <strong>daily deals pipeline with Gemini and dbt</strong>.' },
+      { head:'What it showed', body:'Chains cluster near T stations, and <strong>deals cluster where competition is highest</strong>.' }
+    ],
+    chapters:{
+      title:'Inside the story', note:'six chapters',
+      intro:'Built in ArcGIS Online with web maps, Arcade pop-ups, a swipe map, a 3D scene and a dashboard.',
+      items:[
+        { h:'Then and now', b:'How people found restaurants, from the 1800s to today.' },
+        { h:'Where Boston eats', b:'Restaurant clusters as a glowing heat map.' },
+        { h:'Neighborhood flavour', b:'Each area’s most common cuisine.' },
+        { h:'Chains and the T', b:'Each chain mapped as a “constellation” near T stations.' },
+        { h:'Deals vs. competition', b:'529 deals compared with competition on a swipe map.' },
+        { h:'After dark', b:'Where late-night food trucks serve.' }
+      ]
+    },
+    tools:['ArcGIS Online','Arcade','StoryMaps','Python','Gemini AI','dbt','Supabase','GitHub Actions','OpenStreetMap'],
+    facts:{},
+    thumb:'media/thumbs/storymap.jpg',
+    shots:[ {src:'media/Story-1.png'}, {src:'media/Story-2.png'}, {src:'media/Story-3.png'}, {src:'media/Story-4.png'}, {src:'media/Story-5.png'} ],
+    dashboard:'https://arcg.is/1nv8Oz5', dashboardLabel:'Read the StoryMap',
+    repos:[
+      { label:'Spatial analysis repo', url:'https://github.com/Krupali04/Boston_food_structure' },
+      { label:'Deals pipeline repo',   url:'https://github.com/Krupali04/Boston_deals' }
+    ]
+  },
+  {
+    id:'library', title:'Massachusetts Library Data Portal',
+    sub:'How Massachusetts public libraries were used, 2020–2025',
+    client:'CIVIC DATA · MBLC ANNUAL REPORTS',
+    color:'#9B3D52', glyph:'multiples', big:true,
+    tool:'Observable', chart:'Bar', defect:'Six years, six layouts',
+    kicker:'MASSACHUSETTS · FY2020–2025',
+    question:'How are the state’s public libraries used, and where is low use really a staffing problem?',
+    stack:['Excel','Python','BigQuery','dbt','Observable','Git','Data quality checks','Data storytelling'],
+    highlights:[
+      { v:'72.6M', k:'items lent in 2025, up 11%' },
+      { v:'2×',    k:'digital borrowing since 2020' },
+      { v:'~7×',   k:'lending per resident in networks' },
+      { v:'144',   k:'low-use libraries short of staff' }
+    ],
+    pipeline:[
+      { stage:'SOURCE',      label:'Six MBLC Excel reports' },
+      { stage:'STANDARDISE', label:'Python' },
+      { stage:'WAREHOUSE',   label:'Google BigQuery' },
+      { stage:'MODEL',       label:'dbt + tests' },
+      { stage:'VISUAL',      label:'Observable Plot' }
+    ],
+    acts:[
+      { head:'What arrived', body:'Six yearly reports, about 370 libraries each, with <strong>columns and layouts that changed every year</strong>.' },
+      { head:'What I did', body:'Standardised them in Python, then cleaned and modelled them in <strong>BigQuery with dbt</strong>, with automated checks.' },
+      { head:'What it showed', body:'Borrowing grew to <strong>72.6M items</strong>, digital loans doubled, and most low-use libraries are <strong>short of staff, not visitors</strong>.' }
+    ],
+    chapters:{
+      title:'Inside the dashboard', note:'six tabs',
+      intro:'Filter by year, network, town size or library, and click any library to highlight it in every chart.',
+      items:[
+        { h:'Overview', b:'72.6M loans in 2025, up 11% on the year before.' },
+        { h:'What people borrow', b:'Digital loans doubled; DVDs and CDs fell by a third.' },
+        { h:'Sharing between libraries', b:'6.7M items sent between libraries in 2025.' },
+        { h:'Networks', b:'Networked libraries lend ~7× more per resident.' },
+        { h:'Underserved and underused', b:'144 low-use libraries are short of staff, not visitors.' },
+        { h:'Town size', b:'Small towns borrow ~8 items per person, cities ~3.' }
+      ]
+    },
+    tools:['Excel','Python','Google BigQuery','dbt','Observable Plot','Git'],
+    facts:{},
+    thumb:'media/thumbs/library.jpg',
+    shots:[ {src:'media/Lib-1.png'}, {src:'media/Lib-2.png'}, {src:'media/Lib-3.png'}, {src:'media/Lib-4.png'} ],
+    /* EDIT: paste the live dashboard URL here to show a "View live dashboard" button */
+    dashboard:'',
+    repo:'https://github.com/Krupali04/MASS_LIB_ETL'
+  },
+  {
     id:'waste', title:'Waste diversion',
     sub:'Tonnage and diversion across California haulers',
     client:'DYRT LABS · CALIFORNIA', fave:true,
@@ -952,65 +1126,6 @@ var PROJECTS = [
     dashboard:'', repo:''
   },
   {
-    id:'library', title:'Massachusetts Library Data Portal',
-    sub:'How ~370 public libraries lent, shared and served, FY2020–2025',
-    client:'CIVIC DATA · MBLC ANNUAL REPORTS',
-    color:'#9B3D52', glyph:'multiples', big:true,
-    tool:'Observable', chart:'Bar', defect:'Six years, six layouts',
-    kicker:'MASSACHUSETTS · FY2020–2025',
-    question:'How were Massachusetts’s public libraries used from 2020 to 2025, and where is low use really a staffing problem rather than a demand problem?',
-    stack:['Excel','Python','BigQuery','dbt','Observable','Git','Data quality checks','Data storytelling'],
-    highlights:[
-      { v:'72.6M', k:'items lent in 2025, up 11% on the year before' },
-      { v:'2×',    k:'digital borrowing since 2020, now a third of loans' },
-      { v:'6.7M',  k:'items libraries sent each other in 2025' },
-      { v:'~7×',   k:'lending per resident in networks vs. independents' },
-      { v:'144',   k:'low-use libraries short of staff, not visitors' }
-    ],
-    pipeline:[
-      { stage:'SOURCE',      label:'Six yearly MBLC Excel reports' },
-      { stage:'STANDARDISE', label:'Python' },
-      { stage:'WAREHOUSE',   label:'Google BigQuery' },
-      { stage:'MODEL + TEST',label:'dbt' },
-      { stage:'VISUAL',      label:'Observable Framework + Plot' }
-    ],
-    acts:[
-      { head:'What arrived', body:'Six yearly reports that every public library files with the Massachusetts Board of Library Commissioners, <strong>about 370 libraries a year</strong>, with column names and layouts that changed between years.' },
-      { head:'What I did', body:'Standardised them in Python, then cleaned and combined them in <strong>BigQuery with dbt</strong>. I recovered staffing and opening hours from the published ratios and recalculated items per resident the same way every year.' },
-      { head:'What it showed', body:'Borrowing has grown every year since the pandemic closures. Digital loans doubled, networked libraries lend <strong>nearly seven times as much per resident</strong>, and most low-use libraries are <strong>short of staff, not short of visitors</strong>.' }
-    ],
-    chapters:{
-      title:'What the dashboard shows', note:'six sections',
-      intro:'You can filter by year, network, town size or library, and click any library to highlight it in every chart.',
-      items:[
-        { h:'Overview', b:'Libraries lent 72.6 million items in 2025, up 11% on the year before. Borrowing has grown every year since the 2020–21 pandemic closures. Boston, Cambridge and Newton are the busiest.' },
-        { h:'What people borrow', b:'Digital borrowing (ebooks, audiobooks, streaming) has doubled since 2020 and is now a third of loans. Printed books grew too, while DVDs and CDs fell by over a third.' },
-        { h:'Sharing between libraries', b:'Libraries sent each other 6.7 million items in 2025. Some mostly give, others mostly borrow.' },
-        { h:'Networks', b:'Libraries in a regional network lend nearly seven times as much per resident as independent ones.' },
-        { h:'Underserved and underused', b:'About half of libraries have low use. Most of them (144) are short of staff, not short of visitors.' },
-        { h:'Town size', b:'Small towns borrow more per person, about 8 items a year against 3 in large cities.' }
-      ]
-    },
-    lists:[
-      { title:'How the data was prepared', note:'pipeline', items:[
-        'Collected six yearly Excel reports from MBLC, about 370 libraries a year.',
-        'Standardised them with Python, because column names and layouts changed between years.',
-        'Stored them in Google BigQuery and cleaned and combined them with dbt:<ul><li>removed statewide summary rows</li><li>kept “No data” as blank, not zero</li><li>linked libraries that were renamed</li><li>flagged one population typo in the source</li></ul>',
-        'Recovered each library’s staffing and opening hours from the published ratios. These power the underserved vs. underused analysis.',
-        'Recalculated “items per resident” the same way every year, because the state changed its method in 2021. The state’s original figures are kept alongside.',
-        'Checked automatically that each year has the right number of libraries and no stray summary rows.',
-        'Built the dashboard with Observable Framework and Observable Plot, version-controlled with Git.'
-      ]}
-    ],
-    tools:['Excel','Python','Google BigQuery','dbt','Observable Framework','Observable Plot','Git'],
-    facts:{},
-    thumb:'media/thumbs/library.jpg',
-    shots:[ {src:'media/Lib-1.png'}, {src:'media/Lib-2.png'}, {src:'media/Lib-3.png'}, {src:'media/Lib-4.png'} ],
-    /* EDIT: paste the live dashboard URL here to show a "View live dashboard" button */
-    dashboard:'',
-    repo:'https://github.com/Krupali04/MASS_LIB_ETL'
-  },
-  {
     id:'bluebikes', title:'Bluebikes ridership',
     sub:'Station-level supply and demand, Boston metro',
     client:'PERSONAL · BOSTON OPEN DATA',
@@ -1036,75 +1151,6 @@ var PROJECTS = [
     video:'media/Bluebike demo.mp4',
     poster:'media/Blue1.png',
     dashboard:'', repo:''
-  },
-  {
-    id:'storymap', title:'Beyond the Reviews',
-    sub:'What Boston’s restaurant geography reveals: a GIS Day StoryMap',
-    client:'GIS DAY · ARCGIS STORYMAP', fave:true,
-    color:'#E0661B', glyph:'constellation', big:true, badge:'StoryMap',
-    tool:'ArcGIS', chart:'Map', defect:'Reviews can’t see geography',
-    kicker:'BOSTON · GIS DAY STORYMAP',
-    question:'What can the geography of restaurants tell us that reviews can’t: why restaurants are where they are, who they serve, and how they compete?',
-    stack:['ArcGIS Online','Python','dbt','Gemini','Supabase','GitHub Actions','ETL / ELT','Data storytelling'],
-    highlights:[
-      { v:'529', k:'deals from 159 Back Bay & Fenway restaurants' },
-      { v:'4',   k:'chain “constellations” linked by minimum spanning trees' },
-      { v:'1800s', k:'to today: how people have found restaurants' },
-      { v:'0',   k:'ArcGIS analysis credits used: all maths done in Python' }
-    ],
-    pipeline:[
-      { stage:'SOURCE', label:'Boston restaurant licences + OpenStreetMap' },
-      { stage:'ENRICH', label:'Python: cuisine, T distance, competition' },
-      { stage:'DEALS',  label:'Instagram + web → Gemini → dbt' },
-      { stage:'MAP',    label:'ArcGIS Map Viewer + Arcade' },
-      { stage:'STORY',  label:'ArcGIS StoryMaps' }
-    ],
-    acts:[
-      { head:'What arrived', body:'The City of Boston’s restaurant licence data: every licensed food business, but <strong>no cuisine, no chain flag, no sense of competition</strong>, and plenty of places not open to the public.' },
-      { head:'What I did', body:'Matched restaurants to OpenStreetMap for cuisine, measured distance to the nearest T station and nearby same-category competition, and built a <strong>daily deals pipeline with Gemini and dbt</strong>.' },
-      { head:'What it showed', body:'Chains concentrate near T stations, each neighborhood has its own food character, and <strong>deals cluster where competition is highest</strong>. After dark, food trucks fill the gaps.' }
-    ],
-    chapters:{
-      title:'What the story shows', note:'six chapters',
-      intro:'An ArcGIS StoryMap that asks what the geography of restaurants can tell us that reviews can’t.',
-      items:[
-        { h:'Finding food, then and now', b:'How people found restaurants, from the 1800s to today.' },
-        { h:'Where Boston eats', b:'Where Boston’s restaurants cluster, shown as a heat map with a glow effect.' },
-        { h:'Neighborhood character', b:'Each neighborhood’s food character: clusters coloured by their most common cuisine, with sticker icons drawn in Sketch.' },
-        { h:'Chains and the T', b:'How chains concentrate near T stations, with each chain mapped as a “constellation” on a dark, transit-style basemap.' },
-        { h:'Deals vs. competition', b:'How 529 deals from 159 Back Bay and Fenway restaurants cluster where competition is highest, compared on a swipe map.' },
-        { h:'After dark', b:'Where late-night food trucks serve after dark.' }
-      ]
-    },
-    lists:[
-      { title:'How I prepared the data', note:'python + pipelines', items:[
-        'Started with the City of Boston’s restaurant licence data, removed places not open to the public, and flagged chains (brands with three or more locations).',
-        'In Python, matched restaurants to OpenStreetMap by name and location to assign cuisine types.',
-        'Calculated each restaurant’s distance to the nearest T station and measured nearby same-category competition.',
-        'Connected each chain’s stores using a minimum spanning tree.',
-        'For deals, built an automated pipeline that collects restaurants’ Instagram posts and websites daily, uses Gemini AI to extract the deals, and cleans them with dbt into a table of active deals with map locations.',
-        'Doing these calculations in Python meant the whole project ran <strong>without using any ArcGIS analysis credits</strong>.'
-      ]},
-      { title:'How I built it in ArcGIS', note:'arcgis online', two:true, items:[
-        '<strong>Data:</strong> uploaded each dataset as a hosted feature layer, and added public layers for MBTA stations and lines (MassGIS) and Boston neighborhoods (BPDA).',
-        '<strong>Map Viewer:</strong> each chapter has its own web map and style: a glowing heat map for clusters, cuisine-coloured clustering with Sketch sticker icons, filtered chain layers styled by distance to the T, and dark transit-style basemaps for the chain and night maps.',
-        '<strong>Arcade:</strong> expressions clean up chain names in labels, add walking-time pop-ups (“6-minute walk to Copley”), and show deal details and end dates.',
-        '<strong>Swipe map:</strong> competition circles, sized by the number of similar restaurants nearby, on one side, and deal icons on the other, so readers can compare them by dragging.',
-        '<strong>Scene Viewer:</strong> a 3D view of Boston for the introduction.',
-        '<strong>Dashboards:</strong> an interactive view of the four chain constellations, linked from the story.',
-        '<strong>StoryMaps:</strong> sidecars guide readers through each chapter step by step, with a custom theme, historic images, captions, fun-fact callouts, and a sources and credits section.'
-      ]}
-    ],
-    tools:['ArcGIS Online','Map Viewer','Scene Viewer','Dashboards','Arcade','StoryMaps','Python','Instagram Graph API','Google Places API','Gemini AI','Supabase','dbt','GitHub Actions','OpenStreetMap','MassGIS'],
-    facts:{},
-    thumb:'media/thumbs/storymap.jpg',
-    shots:[ {src:'media/Story-1.png'}, {src:'media/Story-2.png'}, {src:'media/Story-3.png'}, {src:'media/Story-4.png'}, {src:'media/Story-5.png'} ],
-    /* EDIT: paste the public StoryMap URL here to show a "Read the StoryMap" button */
-    dashboard:'', dashboardLabel:'Read the StoryMap',
-    repos:[
-      { label:'Spatial analysis repo', url:'https://github.com/Krupali04/Boston_food_structure' },
-      { label:'Deals pipeline repo',   url:'https://github.com/Krupali04/Boston_deals' }
-    ]
   },
   {
     id:'pizza', title:'Pizza chain sales',
@@ -1520,38 +1566,14 @@ $('#contact-links').innerHTML = stickers();
   $('#marquee').innerHTML = html + html;
 })();
 
-/* =====================================================================
-   ABOUT: field-notes deck + process tabs
-   ===================================================================== */
-(function deck(){
-  var host = $('#deck'), tints = ['#FFF8E8','#F1EDFF','#FFEDE4','#EAF0FF','#FFF4D6','#F4ECFF','#FFE9E2'];
-  var order = CYCLE.map(function(_, i){ return i; });
-  host.innerHTML = CYCLE.map(function(line, i){
-    return '<div class="note-card" data-i="'+i+'" style="--nb:'+tints[i % tints.length]+'"><q>…'+line+'</q><small>note '+pad(i+1)+' / '+pad(CYCLE.length)+'</small></div>';
-  }).join('');
-  var cards = $$('.note-card', host);
-  function lay(){
-    order.forEach(function(ci, pos){ cards[ci].setAttribute('data-pos', pos); cards[ci].setAttribute('aria-hidden', pos ? 'true' : 'false'); });
-    $('#deck-count').textContent = pad(order[0]+1)+' of '+pad(CYCLE.length);
-  }
-  lay();
-  $('#deck-ico').outerHTML = ico('arrow');
-  var busy = false;
-  $('#deck-next').addEventListener('click', function(){
-    if(busy) return;
-    var front = cards[order[0]];
-    if(reduce){ order.push(order.shift()); lay(); return; }
-    busy = true; front.classList.add('leaving');
-    setTimeout(function(){ front.classList.remove('leaving'); order.push(order.shift()); lay(); busy = false; }, 420);
-  });
-})();
+/* about: arrow on the say-hello button */
+$$('.now-ico').forEach(function(el){ el.outerHTML = ico('arrow'); });
 
 /* =====================================================================
    TOOLKIT: the constellation + seven chart morphs
    ===================================================================== */
 (function morph(){
   var N = TOOLS.length;
-  $('#tool-count').textContent = N+' tools';
   var VW = 900, VH = 490;
   var X0 = 62, X1 = 838, Y0 = 54, Y1 = 400;
   var PW = X1 - X0, PH = Y1 - Y0;
@@ -1675,11 +1697,15 @@ $('#contact-links').innerHTML = stickers();
   coList.forEach(function(e){ lines += '<line class="e-co" data-a="'+e.a+'" data-b="'+e.b+'" stroke-opacity="'+(0.12 + Math.min(e.w,3)*0.06).toFixed(2)+'"/>'; });
   TOOLS.forEach(function(d, i){
     var col = PHASES[d.p].hex;
-    glow += '<circle class="dot-g" r="10" fill="'+col+'" fill-opacity=".18"/>';
-    core += '<circle class="dot-c" data-i="'+i+'" r="8" fill="'+col+'"><title>'+d.t+' — '+d.n+(d.n === 1 ? ' project' : ' projects')+'</title></circle>';
+    glow += '<circle class="dot-g" r="10" fill="'+col+'" fill-opacity=".45" style="animation-delay:-'+((i * 0.37) % 3.6).toFixed(2)+'s"/>';
+    core += '<circle class="dot-c" data-i="'+i+'" r="8" fill="'+col+'" tabindex="0" role="button" aria-label="'+d.t+', '+PHASES[d.p].name+', used on '+d.n+(d.n === 1 ? ' project' : ' projects')+'"><title>'+d.t+' — '+d.n+(d.n === 1 ? ' project' : ' projects')+'</title></circle>';
   });
+  var defs = '<defs><filter id="starglow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b2"/><feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="halo" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>' + PHASES.map(function(ph, j){
+    return '<radialGradient id="neb'+j+'"><stop offset="0" stop-color="'+ph.hex+'" stop-opacity=".26"/><stop offset=".55" stop-color="'+ph.hex+'" stop-opacity=".08"/><stop offset="1" stop-color="'+ph.hex+'" stop-opacity="0"/></radialGradient>';
+  }).join('') + '</defs>';
   var labels = PHASES.map(function(ph, j){
-    return '<text class="const-lbl" x="'+CC[j].x+'" y="'+(j % 2 ? CC[j].y + 124 : CC[j].y - 118)+'" text-anchor="middle" fill="'+ph.hex+'">'+ph.name+'</text>';
+    return '<circle class="const-lbl neb" cx="'+CC[j].x+'" cy="'+CC[j].y+'" r="150" fill="url(#neb'+j+')"/>' +
+      '<text class="const-lbl" x="'+CC[j].x+'" y="'+(j % 2 ? CC[j].y + 124 : CC[j].y - 118)+'" text-anchor="middle" fill="'+ph.hex+'">'+ph.name+'<tspan> · '+inPhase[j]+'</tspan></text>';
   }).join('');
   var CP0 = positions('constellation');
   var names = TOOLS.map(function(d, i){
@@ -1688,19 +1714,9 @@ $('#contact-links').innerHTML = stickers();
     return '<text class="tool-lbl" data-i="'+i+'" x="'+(q.x + (left ? -1 : 1) * (q.r + 6)).toFixed(1)+'" y="'+(q.y + 4).toFixed(1)+'" text-anchor="'+(left ? 'end' : 'start')+'">'+d.t+'</text>';
   }).join('');
   $('#stage').innerHTML =
-    '<svg viewBox="0 0 '+VW+' '+VH+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The '+N+' tools in my toolkit, shown as a constellation and seven other chart views">' +
-    '<g class="edges" id="edges">'+lines+'</g><g>'+labels+'</g><g>'+glow+'</g><g>'+core+'</g><g class="tool-lbls" id="tool-lbls">'+names+'</g></svg>' +
-    '<div class="tk-legend" aria-hidden="true">' +
-      '<span><i class="sz s1"></i><i class="sz s2"></i><i class="sz s3"></i>Bigger star = used on more projects</span>' +
-      PHASES.map(function(ph){ return '<span><i style="background:'+ph.hex+'"></i>'+ph.name+'</span>'; }).join('') +
-      '<span><b class="ln"></b>Same stage</span><span><b class="ln dash"></b>Used together on a project</span>' +
-    '</div>';
+    '<svg viewBox="0 0 '+VW+' '+VH+'" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The '+N+' tools in my toolkit, shown as a constellation and seven other chart views">' + defs +
+    '<g class="edges" id="edges">'+lines+'</g><g>'+labels+'</g><g filter="url(#halo)">'+glow+'</g><g filter="url(#starglow)">'+core+'</g><g class="tool-lbls" id="tool-lbls">'+names+'</g></svg>';
 
-  $('#tool-list').innerHTML = PHASES.map(function(ph, j){
-    var items = '';
-    TOOLS.forEach(function(d, i){ if(d.p === j) items += '<li><button type="button" data-i="'+i+'" aria-pressed="false">'+d.t+'<em>'+d.n+'</em></button></li>'; });
-    return '<div class="grp" style="--gc:'+ph.hex+'"><div class="ghd"><i style="background:'+ph.hex+'"></i><h3>'+ph.name+'</h3><b>'+inPhase[j]+'</b></div><ul>'+items+'</ul></div>';
-  }).join('') + '<p class="tk-note">The number is how many projects I have used it on. Hover or tap a tool to find it among the stars; tap again to let go.</p>';
 
   var gN = $$('.dot-g'), cN = $$('.dot-c'), eN = $$('#edges line'), lN = $$('.const-lbl');
   var edgesG = $('#edges');
@@ -1738,7 +1754,6 @@ $('#contact-links').innerHTML = stickers();
     from = cur.map(function(q){ return { x:q.x, y:q.y, r:q.r }; });
     to = positions(f.id);
     $$('.form-btn[data-form]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-form') === f.id ? 'true' : 'false'); });
-    $('#readout').innerHTML = '<span class="rn">'+f.name+'</span><span class="rd">'+f.blurb.replace('{N}', N)+'</span>';
     edgesG.classList.toggle('show', isC);
     lN.forEach(function(l){ l.classList.toggle('show', isC); });
     $('#tool-lbls').classList.toggle('show', isC);
@@ -1749,7 +1764,7 @@ $('#contact-links').innerHTML = stickers();
 
   var formsEl = $('#forms');
   formsEl.innerHTML = FORMS.map(function(f){
-    return '<button type="button" class="form-btn" data-form="'+f.id+'" aria-pressed="false">'+f.name+'</button>';
+    return '<button type="button" class="form-btn" data-form="'+f.id+'" aria-pressed="false" title="'+esc(f.blurb.replace('{N}', N))+'">'+f.name+'</button>';
   }).join('');
   formsEl.addEventListener('click', function(e){
     var b = e.target.closest('.form-btn'); if(!b) return;
@@ -1761,16 +1776,15 @@ $('#contact-links').innerHTML = stickers();
   var pinned = -1, tip = $('#tk-tip'), stageWrap = $('#stage-wrap'), focusCard = $('#focus-card');
   function renderFocus(i){
     if(i < 0){
-      focusCard.innerHTML = '<span class="mono">Pick a star</span><h3>'+N+' tools, 4 stages</h3>' +
-        '<p>Hover or tap any star, or a tool name below, to see how much I’ve used it and which projects it shows up in.</p>';
       return;
     }
     var d = TOOLS[i], ph = PHASES[d.p];
     var used = usedIn[i].map(function(id){ var p = findProject(id);
       return '<button type="button" data-open="'+id+'" style="--pc:'+p.color+'"><i></i>'+p.title+'</button>'; }).join('');
     focusCard.innerHTML = '<span class="mono" style="color:'+ph.hex+'">'+ph.name+'</span><h3>'+d.t+'</h3>' +
-      '<p>Used on '+d.n+(d.n === 1 ? ' project or role' : ' projects or roles')+'.'+(used ? ' Shows up in:' : ' Part of my wider toolkit, beyond the work shown here.')+'</p>' +
-      (used ? '<div class="used">'+used+'</div>' : '');
+      '<p>Used on '+d.n+(d.n === 1 ? ' project' : ' projects')+(used ? ', including:' : '.')+'</p>' +
+      (used ? '<div class="used">'+used+'</div>' : '') +
+      (used && pinned !== i ? '<small class="pin-hint">Click the star to keep this open</small>' : '');
   }
   function isolate(pick){
     for(var i = 0; i < N; i++){
@@ -1783,16 +1797,17 @@ $('#contact-links').innerHTML = stickers();
       var base = l.classList.contains('e-co') ? 'e-co' : 'e-mst';
       l.setAttribute('class', base + (hit ? ' hot' : (pick !== -1 && base === 'e-mst' ? ' dim' : '')));
     });
-    $$('#tool-list button').forEach(function(b){ b.setAttribute('aria-pressed', +b.getAttribute('data-i') === pinned ? 'true' : 'false'); });
     $$('.tool-lbl').forEach(function(t){ var k = +t.getAttribute('data-i'); t.classList.toggle('dim', pick !== -1 && k !== pick && !neighbours[pick][k]); });
-    if(pick === -1){ tip.classList.remove('on'); }
-    else {
-      var r = cN[pick].getBoundingClientRect(), w = stageWrap.getBoundingClientRect();
-      tip.innerHTML = TOOLS[pick].t+'<em>'+TOOLS[pick].n+'</em>';
-      tip.style.left = (r.left + r.width/2 - w.left)+'px'; tip.style.top = (r.top - w.top)+'px';
-      tip.classList.add('on');
-    }
+    tip.classList.remove('on');
     renderFocus(pick);
+    if(pick === -1){ focusCard.classList.remove('on'); return; }
+    var r = cN[pick].getBoundingClientRect(), w = stageWrap.getBoundingClientRect();
+    var cw = focusCard.offsetWidth, ch = focusCard.offsetHeight;
+    var x = r.right - w.left + 14;
+    if(x + cw > w.width) x = r.left - w.left - cw - 14;
+    var y = Math.max(0, Math.min(w.height - ch, r.top - w.top + r.height/2 - ch/2));
+    focusCard.style.left = Math.max(0, x)+'px'; focusCard.style.top = y+'px';
+    focusCard.classList.add('on');
   }
   function preview(i){ if(pinned === -1) isolate(i); }
   function pin(i){ pinned = (pinned === i) ? -1 : i; isolate(pinned); }
@@ -1800,11 +1815,12 @@ $('#contact-links').innerHTML = stickers();
   $('#stage').addEventListener('mouseover', function(e){ var c = e.target.closest('.dot-c'); if(c) preview(+c.getAttribute('data-i')); });
   $('#stage').addEventListener('mouseleave', function(){ preview(-1); });
   $('#stage').addEventListener('click', function(e){ var c = e.target.closest('.dot-c'); if(c){ pin(+c.getAttribute('data-i')); } else if(pinned !== -1){ pinned = -1; isolate(-1); } });
-  var list = $('#tool-list');
-  list.addEventListener('mouseover', function(e){ var b = e.target.closest('button[data-i]'); if(b) preview(+b.getAttribute('data-i')); });
-  list.addEventListener('mouseleave', function(){ preview(-1); });
-  list.addEventListener('focusin', function(e){ var b = e.target.closest('button[data-i]'); if(b) preview(+b.getAttribute('data-i')); });
-  list.addEventListener('click', function(e){ var b = e.target.closest('button[data-i]'); if(b) pin(+b.getAttribute('data-i')); });
+  $('#stage').addEventListener('focusin', function(e){ var c = e.target.closest('.dot-c'); if(c) preview(+c.getAttribute('data-i')); });
+  $('#stage').addEventListener('focusout', function(){ preview(-1); });
+  $('#stage').addEventListener('keydown', function(e){
+    var c = e.target.closest('.dot-c');
+    if(c && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); pin(+c.getAttribute('data-i')); }
+  });
 
   paint(cur);
   setForm(0);
